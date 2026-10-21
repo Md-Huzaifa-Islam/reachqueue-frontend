@@ -1,0 +1,22 @@
+name: reachqueue-frontend
+
+# Start the backend repo's compose first: it creates the `reachqueue-net` network and
+# exposes the API as `api`. The browser only talks to this app; the app proxies to the API.
+services:
+  web:
+    build: .
+    image: reachqueue-web:local
+    restart: unless-stopped
+    # `.env` is for `pnpm dev`; in Docker the API is always the `api` service on the network.
+    environment:
+      API_INTERNAL_URL: ${WEB_API_INTERNAL_URL:-http://api:4050}
+      PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:4050}
+      AUTH_SECRET: ${AUTH_SECRET:-dev-only-insecure-auth-secret-change-me-0123456789}
+      AUTH_URL: ${AUTH_URL:-http://localhost:3050}
+    ports: ['${WEB_PORT:-3050}:3050']
+    networks: [reachqueue]
+
+networks:
+  reachqueue:
+    name: reachqueue-net
+    external: true
