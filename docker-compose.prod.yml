@@ -1,0 +1,19 @@
+# Production override for the VPS:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build --wait
+# Publishes no ports; Caddy reaches the app over the `proxy` network as `reachqueue-web`.
+# AUTH_SECRET, AUTH_URL and PUBLIC_API_URL must come from `frontend/.env` (no dev fallbacks).
+services:
+  web:
+    ports: !reset []
+    environment:
+      AUTH_SECRET: ${AUTH_SECRET:?set AUTH_SECRET in .env}
+      AUTH_URL: ${AUTH_URL:?set AUTH_URL in .env}
+      PUBLIC_API_URL: ${PUBLIC_API_URL:?set PUBLIC_API_URL in .env}
+    networks:
+      reachqueue: {}
+      proxy:
+        aliases: [reachqueue-web]
+
+networks:
+  proxy:
+    external: true
