@@ -277,7 +277,7 @@ function Unibox() {
   };
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col lg:h-dvh lg:flex-row">
+    <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
       <aside className="hidden w-52 shrink-0 border-r p-3 xl:block">
         <h1 className="mb-3 flex items-center gap-2 px-1 text-lg font-semibold">
           <Inbox className="size-5" /> Unibox

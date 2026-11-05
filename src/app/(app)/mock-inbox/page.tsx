@@ -142,7 +142,7 @@ export default function MockInboxPage() {
   const emails = useMockEmails({ q, page });
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col lg:h-dvh lg:flex-row">
+    <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
       <section
         className={cn(
           'flex min-h-0 w-full flex-col border-r lg:w-[26rem] lg:shrink-0',

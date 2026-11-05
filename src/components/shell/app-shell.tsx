@@ -17,7 +17,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const fullBleed = /^\/(unibox|mock-inbox)/.test(pathname);
 
   return (
-    <div className="flex min-h-dvh">
+    // Full-bleed pages get exactly the viewport height so their panes scroll on their own;
+    // with only min-h-dvh a tall open email stretched the whole page (list included).
+    <div className={cn('flex', fullBleed ? 'h-dvh overflow-hidden' : 'min-h-dvh')}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2"
@@ -27,7 +29,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 border-r bg-sidebar md:block">
         <SidebarContent />
       </aside>
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b bg-background/90 px-4 backdrop-blur md:hidden">
           <button
             type="button"
@@ -43,7 +45,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           id="main"
           className={cn(
             'w-full flex-1',
-            fullBleed ? 'flex min-h-0 flex-col' : 'px-4 py-6 sm:px-6 lg:px-8',
+            fullBleed ? 'flex min-h-0 flex-col overflow-hidden' : 'px-4 py-6 sm:px-6 lg:px-8',
           )}
         >
           {children}
